@@ -187,7 +187,7 @@ h3 { font-size: 1.2rem; font-weight: 700; }
 .card-body { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
 .card-title { display: flex; justify-content: space-between; align-items: start; gap: .6rem; }
 .card-body h3 { font-size: 1.25rem; }
-.card-body p { color: var(--muted); font-size: .95rem; flex: 1; }
+.card-body p { color: var(--muted); font-size: .95rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card-foot { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-top: .4rem; }
 .card-foot .btn { white-space: nowrap; }
 .card-foot .note { font-size: .85rem; color: var(--muted); text-align: right; }

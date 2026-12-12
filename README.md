@@ -30,7 +30,7 @@ On The Go helps people across Saudi Arabia (Jeddah, Riyadh and more) find drive-
 
 **Fast food:** Al-Baik (5.0), Sign Burger (4.7), TNDR (4.5), Get Wings (4.5), Bunbastic Burger (4.3), Napoli Blu (4.3), Tikka Way (3.8), Funky Fries (new)
 **Drinks & desserts:** ROW (5.0), COK (4.8), Brew92 (4.7), Half Million (4.6), Caffeine Lab (4.4), Esso Coffee (4.1), Sculpture (4.0), 8Oz (3.9), Barn's (new), ZED (new)
-**New in Riyadh:** Address Cafe, Key Cafe, Infuse, Self Made, Jolt
+**New in Riyadh:** Joe & The Juice, Address Cafe, Key Cafe, Infuse, Self Made, Jolt
 
 Al-Baik, Sign Burger, Half Million, Barn's and Caffeine Lab also have branches outside Jeddah. Each card shows its cities.
 

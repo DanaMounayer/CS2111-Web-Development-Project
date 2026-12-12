@@ -60,6 +60,14 @@
     store.set("otg-favs", favs);
   };
 
+  /* ---------- Cities ---------- */
+  var PIN = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  var cityList = function () {
+    var n = {};
+    R.forEach(function (r) { (r.cities || []).forEach(function (c) { n[c] = (n[c] || 0) + 1; }); });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || a.localeCompare(b); }).map(function (c) { return [c, n[c]]; });
+  };
+
   /* ---------- Cards + menu dialog ---------- */
   var card = function (r) {
     var cat = (window.CATEGORIES[r.category] || {}).name || "";
@@ -70,6 +78,8 @@
       "</div>" +
       '<div class="card-body">' +
         '<div class="card-title"><h3>' + esc(r.name) + "</h3>" + ratingBadge(r.rating) + "</div>" +
+        (r.cities ? '<p class="card-cities">' + PIN + r.cities.slice(0, 2).map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") +
+          (r.cities.length > 2 ? '<span title="' + esc(r.cities.slice(2).join(", ")) + '">+' + (r.cities.length - 2) + "</span>" : "") + "</p>" : "") +
         "<p>" + esc(r.tagline) + "</p>" +
         '<div class="card-foot"><button type="button" class="btn btn-primary" data-menu="' + r.id + '">View menu</button>' +
           '<span class="note">' + (r.menu.length ? r.menu.length + " items" : "Menu coming soon") + "</span></div>" +
@@ -179,6 +189,7 @@
     $("#top-rated").innerHTML = top.map(card).join("");
     $("#stat-places").textContent = R.length;
     $("#stat-items").textContent = R.reduce(function (n, r) { return n + r.menu.length; }, 0);
+    if ($("#stat-cities")) $("#stat-cities").textContent = cityList().length;
     $("#hero-search").addEventListener("submit", function (e) {
       e.preventDefault();
       var q = $("#hero-q").value.trim();
@@ -187,12 +198,27 @@
   }
 
   /* ---------- Drive-thrus ---------- */
-  var state = { cat: "all", q: "", sort: "rating", favs: false };
+  var state = { cat: "all", city: "all", q: "", sort: "rating", favs: false };
   var render = function () {};
   if (page === "drive-thrus") {
     var params = new URLSearchParams(location.search);
     state.cat = params.get("category") || "all";
     state.q = params.get("q") || "";
+    state.city = params.get("city") || "all";
+    var cityRow = $("#cities");
+    cityRow.innerHTML = [["all", R.length]].concat(cityList()).map(function (c) {
+      return '<button type="button" class="city" data-city="' + esc(c[0]) + '" aria-pressed="' + (state.city === c[0]) + '">' +
+        (c[0] === "all" ? "All cities" : PIN + esc(c[0])) + ' <span class="n">' + c[1] + "</span></button>";
+    }).join("");
+    cityRow.addEventListener("click", function (e) {
+      var b = e.target.closest(".city"); if (!b) return;
+      state.city = b.dataset.city;
+      $$(".city", cityRow).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      var u = new URL(location.href);
+      if (state.city === "all") u.searchParams.delete("city"); else u.searchParams.set("city", state.city);
+      history.replaceState(null, "", u);
+      render();
+    });
     var chips = $("#chips"), grid = $("#grid"), q = $("#q"), sort = $("#sort");
     q.value = state.q;
     var cats = [["all", "All"]].concat(Object.keys(window.CATEGORIES).map(function (k) { return [k, window.CATEGORIES[k].name]; }));
@@ -206,16 +232,17 @@
       var term = state.q.toLowerCase();
       var list = R.filter(function (r) {
         if (state.cat !== "all" && r.category !== state.cat) return false;
+        if (state.city !== "all" && (r.cities || []).indexOf(state.city) < 0) return false;
         if (state.favs && !isFav(r.id)) return false;
         if (!term) return true;
-        var hay = [r.name, r.tagline].concat(r.menu.map(function (m) { return m.name + " " + (m.desc || ""); })).join(" ").toLowerCase();
+        var hay = [r.name, r.tagline, r.where || ""].concat(r.cities || []).concat(r.menu.map(function (m) { return m.name + " " + (m.desc || ""); })).join(" ").toLowerCase();
         return hay.indexOf(term) > -1;
       });
       list.sort(state.sort === "name"
         ? function (a, b) { return a.name.localeCompare(b.name); }
         : function (a, b) { return (b.rating || 0) - (a.rating || 0); });
       grid.innerHTML = list.length ? list.map(card).join("")
-        : '<p class="empty">' + (state.favs ? "No saved drive-thrus yet. Tap the heart on any card to save it." : 'Nothing matches "' + esc(state.q) + '". Try another dish or choose All.') + "</p>";
+        : '<p class="empty">' + (state.favs ? "No saved drive-thrus yet. Tap the heart on any card to save it." : state.q ? 'Nothing matches "' + esc(state.q) + '". Try another dish or choose All.' : "No drive-thrus here yet for this filter. Try another city.") + "</p>";
       $("#result-count").textContent = list.length + (list.length === 1 ? " drive-thru" : " drive-thrus");
     };
     chips.addEventListener("click", function (e) {

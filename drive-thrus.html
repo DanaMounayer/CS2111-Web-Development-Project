@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Drive-thrus · On The Go</title>
-    <meta name="description" content="Fast food and drinks & desserts drive-thrus in Jeddah, with ratings and menus." />
+    <meta name="description" content="Fast food and drinks & desserts drive-thrus across Saudi Arabia, with ratings and menus." />
     <meta name="theme-color" content="#1c1a6b" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c1a6b'/%3E%3Cpath d='M32 10c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-7-16-16-16z' fill='%23f29a2e'/%3E%3Ccircle cx='32' cy='26' r='9' fill='%231c1a6b'/%3E%3Cpath d='M27 26a5 5 0 0 1 10 0' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
     <script>try{var t=JSON.parse(localStorage.getItem("otg-theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="css/style.css?v=20261212d" />
+    <link rel="stylesheet" href="css/style.css?v=20261212e" />
   </head>
   <body data-page="drive-thrus">
     <a class="skip" href="#main">Skip to content</a>
@@ -27,13 +27,14 @@
         <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="hero-grain"></span></div>
         <div class="wrap">
           <p class="hero-kicker" data-reveal><span class="pulse-dot"></span> Every window in one place</p>
-          <h1 data-reveal>Drive-thrus <span class="grad-text">in Jeddah</span></h1>
-          <p data-reveal>Fast food and drinks &amp; desserts, with ratings, full menus and prices. Save your favourites with the heart.</p>
+          <h1 data-reveal>Drive-thrus <span class="grad-text">across Saudi Arabia</span></h1>
+          <p data-reveal>Fast food and drinks &amp; desserts in Jeddah, Riyadh and more cities, with ratings, full menus and prices. Save your favourites with the heart.</p>
+          <div class="city-row" id="cities" role="group" aria-label="Choose a city" data-reveal></div>
         </div>
       </section>
       <section class="section">
         <div class="wrap">
-          <div class="toolbar">
+          <div class="toolbar toolbar-sticky">
             <div class="chips" id="chips" role="group" aria-label="Filter drive-thrus"></div>
             <div class="controls">
               <label class="visually-hidden" for="q">Search drive-thrus or dishes</label>
@@ -52,7 +53,7 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M32 10c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-7-16-16-16z" fill="#f29a2e"/><circle cx="32" cy="26" r="9" fill="#1c1a6b"/><path d="M27 26a5 5 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M8 58c10-4 38-4 48 0" stroke="#1c1a6b" stroke-width="3" stroke-dasharray="5 5" fill="none" opacity=".4"/></svg></span>On The Go</a>
-            <p>Jeddah's drive-thru guide: menus, prices and honest reviews for your next drive.</p>
+            <p>Saudi Arabia's drive-thru guide: menus, prices and honest reviews for your next drive.</p>
           </div>
           <div>
             <h4>Explore</h4>
@@ -81,7 +82,7 @@
       <div class="menu-head"><img alt="" /><button type="button" class="close">Close</button></div>
       <div class="menu-body"></div>
     </dialog>
-    <script src="js/data.js?v=20261212d"></script>
-    <script src="js/app.js?v=20261212d"></script>
+    <script src="js/data.js?v=20261212e"></script>
+    <script src="js/app.js?v=20261212e"></script>
   </body>
 </html>

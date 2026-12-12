@@ -13,6 +13,7 @@ window.CATEGORIES = {
 window.RESTAURANTS = [
   {
     id: "sign-burger", name: "Sign Burger", category: "fast-food", rating: 4.7,
+    cities: ["Jeddah", "Riyadh"],
     image: "images/restaurants/sign-burger.webp",
     tagline: "Smash-style burgers and the famous Gathering Box.",
     where: "Al-Mohammadiyyah and Al-Bawadi",
@@ -30,6 +31,7 @@ window.RESTAURANTS = [
   },
   {
     id: "tikka-way", name: "Tikka Way", category: "fast-food", rating: 3.8,
+    cities: ["Jeddah"],
     image: "images/restaurants/tikka-way.webp",
     tagline: "Tikka sandwiches, loaded tikka fries and rice, boxed for the road.",
     source: "Prices from Tikka Way's HungerStation menu (Dec 2026). Prices at the window may differ.",
@@ -49,6 +51,7 @@ window.RESTAURANTS = [
   },
   {
     id: "al-baik", name: "Al-Baik", category: "fast-food", rating: 5.0,
+    cities: ["Jeddah", "Makkah", "Madinah", "Riyadh", "Dammam"],
     image: "images/restaurants/al-baik.webp",
     tagline: "Jeddah's favourite fried chicken, nuggets and shrimp.",
     source: "Prices from a public ALBAIK menu listing taken from the ALBAIK app (Oct 2026). Prices at the window may differ.",
@@ -73,6 +76,7 @@ window.RESTAURANTS = [
   },
   {
     id: "tndr", name: "TNDR", category: "fast-food", rating: 4.5,
+    cities: ["Jeddah"],
     image: "images/restaurants/tndr.webp",
     tagline: "Crispy tenders, wraps and the TNDR Bucket.",
     where: "Drive-thrus in Ar Rawdah and Al Hamdaniyah",
@@ -93,6 +97,7 @@ window.RESTAURANTS = [
   },
   {
     id: "bunbastic-burger", name: "Bunbastic Burger", category: "fast-food", rating: 4.3,
+    cities: ["Jeddah"],
     image: "images/restaurants/bunbastic-burger.webp",
     tagline: "Loaded fries and burgers piled high.",
     where: "Prince Sultan Road",
@@ -109,6 +114,7 @@ window.RESTAURANTS = [
   },
   {
     id: "napoli-blu", name: "Napoli Blu", category: "fast-food", rating: 4.3,
+    cities: ["Jeddah"],
     image: "images/restaurants/napoli-blu.webp",
     tagline: "A Neapolitan-style pizza and Italian spot on Hamad Al Jaser Street in Ar Rawdah, Jeddah.",
     where: "Hamad Al Jaser Street, Ar Rawdah",
@@ -131,6 +137,7 @@ window.RESTAURANTS = [
   },
   {
     id: "get-wings", name: "Get Wings", category: "fast-food", rating: 4.5,
+    cities: ["Jeddah"],
     image: "images/restaurants/get-wings.webp",
     tagline: "Wings and boneless bites in eight sauces, boxed with spiced fries.",
     source: "Prices from Get Wings' HungerStation menu (Dec 2026). Prices at the window may differ.",
@@ -149,6 +156,7 @@ window.RESTAURANTS = [
   },
   {
     id: "funky-fries", name: "Funky Fries", category: "fast-food",
+    cities: ["Jeddah"],
     image: "images/restaurants/funky-fries.webp",
     tagline: "A casual food truck in Al Mohammadiyyah, Jeddah (on Fatimah Az Zahra Street) serving London-inspired loaded fries.",
     where: "Fatimah Az Zahra Street, Al Mohammadiyyah",
@@ -161,6 +169,7 @@ window.RESTAURANTS = [
   },
   {
     id: "row", name: "ROW", category: "drinks-desserts", rating: 5.0,
+    cities: ["Jeddah"],
     image: "images/restaurants/row.webp",
     tagline: "French toast, puddings and coffee of the day.",
     where: "Prince Sultan Road, Ar Rawdah",
@@ -184,6 +193,7 @@ window.RESTAURANTS = [
   },
   {
     id: "barns", name: "Barn's", category: "drinks-desserts",
+    cities: ["Jeddah", "Riyadh"],
     image: "images/restaurants/barns.webp",
     tagline: "Classic Saudi coffee, karak, everyday espresso drinks and baked goods.",
     source: "Prices from a public Barn's menu listing (Apr 2026), medium size unless noted. Prices at the window may differ.",
@@ -205,6 +215,7 @@ window.RESTAURANTS = [
   },
   {
     id: "caffeine-lab", name: "Caffeine Lab", category: "drinks-desserts", rating: 4.4,
+    cities: ["Jeddah", "Makkah", "Abha"],
     image: "images/restaurants/caffeine-lab.webp",
     tagline: "Specialty coffee roaster with filter brews, matcha and fresh bakes.",
     where: "Drive-thru on Al Batarji Road, Al-Zahra",
@@ -226,6 +237,7 @@ window.RESTAURANTS = [
   },
   {
     id: "half-million", name: "Half Million", category: "drinks-desserts", rating: 4.6,
+    cities: ["Jeddah", "Riyadh"],
     image: "images/restaurants/half-million.webp",
     tagline: "The Riyadh-born coffee chain known for its signature drink, matcha and iced hibiscus.",
     where: "Drive-thru on Al Hasan Road, Al-Rehab",
@@ -247,6 +259,7 @@ window.RESTAURANTS = [
   },
   {
     id: "esso", name: "Esso Coffee", category: "drinks-desserts", rating: 4.1,
+    cities: ["Jeddah"],
     image: "images/restaurants/esso.webp",
     tagline: "Spanish lattes, pour-overs and rich puddings and brownies.",
     where: "Drive-thru on Al Madinah Al Munawwarah Road, As Salamah",
@@ -268,6 +281,7 @@ window.RESTAURANTS = [
   },
   {
     id: "zed", name: "ZED", category: "drinks-desserts",
+    cities: ["Jeddah"],
     image: "images/restaurants/zed.webp",
     tagline: "Coffee, fresh juices and lighter food like salads, wraps and sandwiches.",
     where: "Drive-thru on Helmi Koutbi Street, Al-Zahra",
@@ -289,6 +303,7 @@ window.RESTAURANTS = [
   },
   {
     id: "brew92", name: "Brew92", category: "drinks-desserts", rating: 4.7,
+    cities: ["Jeddah"],
     image: "images/restaurants/brew92.webp",
     tagline: "Specialty coffee and creative iced drinks, with a 24-hour drive-thru.",
     where: "Drive-thru on Prince Sultan Road, Al-Zahra · open 24 hours",
@@ -309,6 +324,7 @@ window.RESTAURANTS = [
   },
   {
     id: "cok", name: "COK", category: "drinks-desserts", rating: 4.8,
+    cities: ["Jeddah"],
     image: "images/restaurants/cok.webp",
     tagline: "Luxury cookies, soft on the inside and crunchy on the outside, with a blend of rich chocolate that gives you an irresistible, unique experience.",
     source: "Prices from COK's HungerStation menu (Dec 2026). Prices at the window may differ.",
@@ -328,6 +344,7 @@ window.RESTAURANTS = [
   },
   {
     id: "sculpture", name: "Sculpture", category: "drinks-desserts", rating: 4.0,
+    cities: ["Jeddah"],
     image: "images/restaurants/sculpture.webp",
     tagline: "Signature lavender, pistachio and salted caramel iced lattes.",
     where: "Prince Sultan Road, Al-Mohammadiyyah",
@@ -350,6 +367,7 @@ window.RESTAURANTS = [
   },
   {
     id: "8oz", name: "8Oz", category: "drinks-desserts", rating: 3.9,
+    cities: ["Jeddah"],
     image: "images/restaurants/8oz.webp",
     tagline: "Specialty coffee, breakfast toasts and baked treats.",
     source: "Prices from 8Oz's HungerStation menu (Dec 2026). Prices at the window may differ.",
@@ -368,6 +386,70 @@ window.RESTAURANTS = [
       { section: "Baked & desserts", name: "Nutella Doughnut", price: 18 },
       { section: "Baked & desserts", name: "Chocolate Cake", price: 16 },
       { section: "Baked & desserts", name: "Nutella French Toast", price: 36 }
+    ]
+  },
+  {
+    id: "address-cafe", name: "Address Cafe", category: "drinks-desserts",
+    cities: ["Riyadh"],
+    image: "images/restaurants/address-cafe.webp",
+    tagline: "A Riyadh favourite for rich hot chocolate, brownies and cheesecake jars.",
+    where: "Branches across Riyadh, including a drive-thru in Al Manar",
+    source: "Items from ListMag's Riyadh drive-thru guide (May 2026). We couldn't find published prices, so ask at the window.",
+    menu: [
+      { section: "Drinks", name: "Hot Chocolate" },
+      { section: "Desserts", name: "Brownies" },
+      { section: "Desserts", name: "Cheesecake Jar" }
+    ]
+  },
+  {
+    id: "key-cafe", name: "Key Cafe", category: "drinks-desserts",
+    cities: ["Riyadh"],
+    image: "images/restaurants/key-cafe.webp",
+    tagline: "Signature French Vanilla coffee with hot dogs, potato sticks and acai bowls on the side.",
+    where: "Prince Abdulaziz Ibn Thunayyan Street, An Nakheel",
+    source: "Items from ListMag's Riyadh drive-thru guide (May 2026). We couldn't find published prices, so ask at the window.",
+    menu: [
+      { section: "Coffee", name: "French Vanilla Coffee", desc: "Their signature" },
+      { section: "Cold drinks", name: "Mojito" },
+      { section: "Bites", name: "Hot Dog" },
+      { section: "Bites", name: "Potato Sticks" },
+      { section: "Bites", name: "Acai Bowl" }
+    ]
+  },
+  {
+    id: "infuse", name: "Infuse", category: "drinks-desserts",
+    cities: ["Riyadh"],
+    image: "images/restaurants/infuse.webp",
+    tagline: "A Spanish-inspired coffee window known for its Spanish latte and coconut latte.",
+    where: "Salim Ibn Moqil Street, An Nakheel",
+    source: "Items from ListMag's Riyadh drive-thru guide (May 2026). We couldn't find published prices, so ask at the window.",
+    menu: [
+      { section: "Coffee", name: "Spanish Latte" },
+      { section: "Coffee", name: "Coconut Latte" }
+    ]
+  },
+  {
+    id: "self-made", name: "Self Made", category: "drinks-desserts",
+    cities: ["Riyadh"],
+    image: "images/restaurants/self-made.webp",
+    tagline: "Open 24 hours, with honey cake, sandwiches and desserts to go with your coffee.",
+    where: "King Abdul Aziz Road, Ar Rabi · open 24 hours",
+    source: "Items from ListMag's Riyadh drive-thru guide (May 2026). We couldn't find published prices, so ask at the window.",
+    menu: [
+      { section: "Desserts", name: "Honey Cake" },
+      { section: "Bites", name: "Sandwiches", desc: "Ask for today's choices" }
+    ]
+  },
+  {
+    id: "jolt", name: "Jolt", category: "drinks-desserts",
+    cities: ["Riyadh"],
+    image: "images/restaurants/jolt.webp",
+    tagline: "A Kuwaiti coffee brand serving coffee and dessert boxes around the clock.",
+    where: "Anas Ibn Malik Road, Al Malqa · open 24 hours",
+    source: "Items from ListMag's Riyadh drive-thru guide (May 2026). We couldn't find published prices, so ask at the window.",
+    menu: [
+      { section: "Coffee", name: "Coffee of the day" },
+      { section: "Desserts", name: "Dessert Box" }
     ]
   }
 ];

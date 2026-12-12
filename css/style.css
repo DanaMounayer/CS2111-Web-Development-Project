@@ -593,3 +593,24 @@ body {
 .info-card .ico { color: #fff; background: linear-gradient(135deg, var(--sunset), var(--accent-2)); }
 .info-card:nth-of-type(3) .ico { background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); }
 .info-card:nth-of-type(4) .ico { background: linear-gradient(135deg, var(--accent-3), var(--indigo-2)); }
+
+/* ---------- Saudi-wide: city filter + Drive-thrus page ---------- */
+.city-row { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.4rem; position: relative; z-index: 1; }
+.city {
+  font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; color: #fff;
+  display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.05rem; border-radius: 999px;
+  background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.28); backdrop-filter: blur(8px);
+  transition: transform .15s, background .2s, border-color .2s;
+}
+.city:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.7); }
+.city .n { opacity: .7; font-weight: 600; }
+.city[aria-pressed="true"] { background: linear-gradient(120deg, var(--sunset), var(--accent-2)); border-color: transparent; color: var(--indigo); box-shadow: 0 8px 22px color-mix(in srgb, var(--sunset) 40%, transparent); }
+.toolbar-sticky {
+  position: sticky; top: 80px; z-index: 20; padding: .7rem .8rem; border-radius: 20px;
+  background: color-mix(in srgb, var(--paper) 78%, transparent); backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--indigo) 10%, transparent); box-shadow: 0 10px 30px rgba(28,26,107,.08);
+}
+.card-body .card-cities { display: flex !important; overflow: visible; color: var(--indigo-2); flex-wrap: wrap; align-items: center; gap: .3rem; color: var(--indigo-2); font-size: .8rem; font-weight: 700; -webkit-line-clamp: unset !important; flex: 0 0 auto !important; }
+.card-cities svg { color: var(--sunset-deep); }
+.card-cities span { background: var(--indigo-soft); color: var(--indigo); padding: .12rem .55rem; border-radius: 999px; }
+@media (max-width: 640px) { .toolbar-sticky { position: static; } .city { font-size: .88rem; padding: .45rem .85rem; } }

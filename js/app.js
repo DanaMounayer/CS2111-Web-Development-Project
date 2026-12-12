@@ -242,15 +242,24 @@
 
     var renderReviews = function () {
       var all = mine.map(function (r) { r.mine = true; return r; }).concat(window.REVIEWS || []);
-      list.innerHTML = all.map(function (r) {
+      list.innerHTML = all.map(function (r, i) {
         var place = byId[r.restaurant];
-        return '<article class="review"><span class="stars" aria-label="' + r.stars + ' out of 5 stars">' + "★★★★★".slice(0, r.stars) + '<span style="color:#d6d4e5">' + "★★★★★".slice(r.stars) + "</span></span>" +
+        var initials = r.name.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+        return '<article class="review" data-reveal style="--d:' + (i % 4) * 0.07 + 's">' +
+          '<header><span class="r-avatar" aria-hidden="true">' + esc(initials) + "</span><span><b>" + esc(r.name) + "</b>" + (r.mine ? '<span class="mine">Your review</span>' : "") +
+          '<span class="stars" aria-label="' + r.stars + ' out of 5 stars">' + "★★★★★".slice(0, r.stars) + '<span class="dim">' + "★★★★★".slice(r.stars) + "</span></span></span></header>" +
           "<blockquote>" + esc(r.text) + "</blockquote>" +
-          "<footer><span><b>" + esc(r.name) + "</b>" + (r.mine ? '<span class="mine">Your review</span>' : "") + "</span>" +
-          "<span>" + (place ? esc(place.name) : "") + "</span></footer></article>";
+          (place ? '<a class="r-place" href="drive-thrus.html?q=' + encodeURIComponent(place.name) + '"><img src="' + esc(place.image) + '" alt="" loading="lazy">' + esc(place.name) + "</a>" : "") +
+          "</article>";
       }).join("");
       var avg = all.reduce(function (s, r) { return s + r.stars; }, 0) / all.length;
       $("#avg").textContent = avg.toFixed(1);
+      $("#ring").style.setProperty("--p", (avg / 5 * 100).toFixed(1));
+      $("#bars").innerHTML = [5, 4, 3, 2, 1].map(function (n) {
+        var c = all.filter(function (r) { return r.stars === n; }).length;
+        return '<div class="bar"><span>' + n + ' ★</span><i><b style="width:' + (c / all.length * 100) + '%"></b></i><span>' + c + "</span></div>";
+      }).join("");
+      if (window.revealAll) window.revealAll(list);
       $("#avg-count").textContent = "Average from " + all.length + " review" + (all.length === 1 ? "" : "s");
     };
 
@@ -319,7 +328,8 @@
         io.unobserve(en.target);
       });
     }, { threshold: 0.15 });
-    $$("[data-reveal]").forEach(function (el, i) { if (el.closest(".hero")) el.style.setProperty("--d", (i * 0.09) + "s"); io.observe(el); });
+    $$("[data-reveal]").forEach(function (el, i) { if (el.closest(".hero, .page-hero")) el.style.setProperty("--d", (i * 0.09) + "s"); io.observe(el); });
+    window.revealAll = function (root) { $$("[data-reveal]:not(.is-in)", root).forEach(function (el) { io.observe(el); }); };
     $$(".stat strong").forEach(function (el) { io.observe(el); });
     $$("#specialties .special, #top-rated .card").forEach(function (el, i) { el.setAttribute("data-reveal", ""); el.style.setProperty("--d", (i % 6) * 0.08 + "s"); io.observe(el); });
   } else {

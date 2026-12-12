@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
     <script>try{var t=JSON.parse(localStorage.getItem("otg-theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="css/style.css?v=20261212c" />
+    <link rel="stylesheet" href="css/style.css?v=20261212d" />
   </head>
   <body data-page="about">
     <a class="skip" href="#main">Skip to content</a>
@@ -23,44 +23,46 @@
       </div>
     </header>
     <main id="main">
-      <section class="page-hero">
-        <div class="wrap">
-          <h1>About us</h1>
-          <p>On The Go introduction: who we are and why we built Jeddah's drive-thru guide.</p>
+      <section class="page-hero page-hero-split">
+        <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="hero-grain"></span></div>
+        <div class="wrap hero-split">
+          <div>
+            <p class="hero-kicker" data-reveal><span class="pulse-dot"></span> Made in Jeddah</p>
+            <h1 data-reveal>Good food, <span class="grad-text">no parking</span> needed.</h1>
+            <p data-reveal>On The Go is Jeddah's drive-thru guide. We collect the city's best windows, their menus and prices, so you can choose before you even start the car.</p>
+          </div>
+          <div class="scene-wrap" data-scene data-reveal></div>
         </div>
       </section>
       <section class="section">
-        <div class="wrap about-grid">
-          <img src="images/specialties/sign-gathering-box.webp" alt="A Sign Burger gathering box with burgers and fries" loading="lazy" />
-          <div class="qa">
-            <h2>What we offer</h2>
-            <p>Whether you're on a road trip or just looking for a quick bite, we make it easy to find the perfect spot. Explore a list of drive-thru locations with their menus and prices, all designed for a seamless experience while you're on the go.</p>
-            <h2>Why choose us?</h2>
-            <p>Our list is made of drive-thru places loved by all ages, especially teenagers. We know how much fun it is to go for a car ride, so we feature the coolest spots that cater to your cravings, from classic favourites to trendy new options.</p>
-            <h2>Why the drive-thru experience?</h2>
-            <p>Drive-thrus have surged in popularity because they fit how we live now: quick, comfortable and contact-free. You can grab great food and drinks without parking, queuing or leaving your car.</p>
+        <div class="wrap">
+          <div class="section-head" data-reveal><div><h2>Why On The Go?</h2><p>Three questions we asked ourselves before we built it.</p></div></div>
+          <div class="why">
+            <article class="why-card" data-reveal style="--d:0s"><span class="why-n">01</span><h3>What we offer</h3><p>Whether you're on a road trip or just want a quick bite, we make it easy to find the right spot. Explore Jeddah's drive-thrus with their menus and prices, built for deciding on the go.</p></article>
+            <article class="why-card" data-reveal style="--d:.1s"><span class="why-n">02</span><h3>Why choose us?</h3><p>Our list is made of drive-thrus loved by all ages, especially teenagers. We feature the spots that match your cravings, from classic favourites to trendy new openings.</p></article>
+            <article class="why-card" data-reveal style="--d:.2s"><span class="why-n">03</span><h3>Why drive-thru?</h3><p>Drive-thrus fit how we live now: quick, comfortable and contact-free. Great food and drinks without parking, queuing or leaving your car.</p></article>
           </div>
         </div>
       </section>
       <section class="section section-alt">
         <div class="wrap">
-          <div class="section-head"><div><h2>What you can do here</h2></div></div>
+          <div class="section-head" data-reveal><div><h2>What you can do here</h2><p>Everything you need before you hit the road.</p></div></div>
           <div class="features">
-            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>See full menus</h3><p>Prices in SAR for every item we've collected, with new items marked.</p></div>
-            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Search by craving</h3><p>Type a dish like “nuggets” or “latte” and see every drive-thru that serves it.</p></div>
-            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></span><h3>Save favourites</h3><p>Tap the heart to keep your go-to spots one click away.</p></div>
-            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><h3>Read and write reviews</h3><p>Honest ratings from drivers, and a place to add your own.</p></div>
-            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Made for Jeddah</h3><p>Local favourites like Al-Baik, Sign Burger, ROW and Sculpture.</p></div>
-            <div class="feature"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Built for speed</h3><p>Works on any phone, so you can decide in the car before you order.</p></div>
+            <div class="feature" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>See full menus</h3><p>Prices in SAR for every item we've collected, with new items marked.</p></div>
+            <div class="feature" data-reveal><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Search by craving</h3><p>Type a dish like “nuggets” or “latte” and see every drive-thru that serves it.</p></div>
+            <div class="feature" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></span><h3>Save favourites</h3><p>Tap the heart to keep your go-to spots one click away.</p></div>
+            <div class="feature" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><h3>Read and write reviews</h3><p>Honest ratings from drivers, and a place to add your own.</p></div>
+            <div class="feature" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Made for Jeddah</h3><p>Local favourites like Al-Baik, Sign Burger, ROW, COK and Caffeine Lab.</p></div>
+            <div class="feature" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Built for speed</h3><p>Works on any phone, so you can decide in the car before you order.</p></div>
           </div>
         </div>
       </section>
       <section class="section">
         <div class="wrap">
-          <div class="section-head"><div><h2>The team</h2><p>On The Go was created for CS2111 Web Development at Effat University (Oct–Dec 2024).</p></div></div>
+          <div class="section-head" data-reveal><div><h2>The team</h2><p>On The Go was created for CS2111 Web Development at Effat University (Oct–Dec 2024).</p></div></div>
           <div class="team">
-            <div class="member"><span class="avatar">DA</span><div><h3>Dana Al Mounayer</h3><p>Design and development</p></div></div>
-            <div class="member"><span class="avatar">JA</span><div><h3>Judy Al-Imam</h3><p>Design and development</p></div></div>
+            <div class="member" data-reveal><span class="avatar">DA</span><div><h3>Dana Al Mounayer</h3><p>Design and development</p></div></div>
+            <div class="member" data-reveal><span class="avatar">JA</span><div><h3>Judy Al-Imam</h3><p>Design and development</p></div></div>
           </div>
           <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>SQL</span><span>Bootstrap</span></div>
         </div>
@@ -96,7 +98,8 @@
         </div>
       </div>
     </footer>
-    <script src="js/data.js?v=20261212c"></script>
-    <script src="js/app.js?v=20261212c"></script>
+    <script src="js/data.js?v=20261212d"></script>
+    <script src="js/scene.js?v=20261212d"></script>
+    <script src="js/app.js?v=20261212d"></script>
   </body>
 </html>

@@ -389,6 +389,30 @@ window.RESTAURANTS = [
     ]
   },
   {
+    id: "joe-and-the-juice", name: "Joe & The Juice", category: "drinks-desserts",
+    cities: ["Riyadh"],
+    image: "images/restaurants/joe-and-the-juice.webp",
+    tagline: "The Copenhagen juice bar: fresh juices, shakes, coffee and its famous pressed sandwiches.",
+    where: "King Abdul Aziz Branch Road, Al Yasmin",
+    source: "Drive-thru listed in Destination KSA's Riyadh drive-thru guide. Prices from Joe & The Juice's HungerStation menu (Dec 2026). Prices at the window may differ.",
+    menu: [
+      { section: "Juices", name: "Go Away Doc", price: 30 },
+      { section: "Juices", name: "Green Tonic", price: 30 },
+      { section: "Juices", name: "Iron Man", price: 30 },
+      { section: "Juices", name: "Sports Juice", price: 30 },
+      { section: "Juices", name: "Pick Me Up", price: 30 },
+      { section: "Shakes", name: "Power Shake", price: 30 },
+      { section: "Shakes", name: "Avo Shake", price: 30 },
+      { section: "Shakes", name: "Acai Shake", price: 30 },
+      { section: "Shakes", name: "Muscle Up", price: 38, isNew: true },
+      { section: "Coffee", name: "Latte", desc: "12 oz · 16 oz 22 SAR", price: 20 },
+      { section: "Coffee", name: "Iced Americano", price: 18 },
+      { section: "Sandwiches", name: "Spicy Club", price: 31 },
+      { section: "Sandwiches", name: "Joe's Club", price: 31 },
+      { section: "Sandwiches", name: "The Steak", price: 38 }
+    ]
+  },
+  {
     id: "address-cafe", name: "Address Cafe", category: "drinks-desserts",
     cities: ["Riyadh"],
     image: "images/restaurants/address-cafe.webp",

@@ -1,6 +1,8 @@
 /*
   On The Go · all site content.
-  A menu item can have: name, desc, price (SAR), isNew.
+  A menu item can have: name, desc, price (SAR), isNew, section.
+  A restaurant can also have: where (location line) and source
+  (where the menu prices come from). Leave rating out to show "New".
 */
 
 window.CATEGORIES = {
@@ -58,6 +60,46 @@ window.RESTAURANTS = [
     menu: []
   },
   {
+    id: "napoli-blu", name: "Napoli Blu", category: "fast-food", rating: 4.3,
+    image: "images/restaurants/napoli-blu.webp",
+    tagline: "A Neapolitan-style pizza and Italian spot on Hamad Al Jaser Street in Ar Rawdah, Jeddah.",
+    where: "Hamad Al Jaser Street, Ar Rawdah",
+    source: "Prices from Napoli Blu's HungerStation menu (Dec 2026). Prices at the restaurant may differ.",
+    menu: [
+      { section: "Pizza", name: "Margherita", desc: "Fresh mozzarella, tomato sauce and basil", price: 30 },
+      { section: "Pizza", name: "Marinara", desc: "Tomato sauce, garlic and oregano", price: 23 },
+      { section: "Pizza", name: "Pepperoni", desc: "Beef pepperoni with mozzarella", price: 38 },
+      { section: "Pizza", name: "Four Cheese", price: 42 },
+      { section: "Pizza", name: "Truffle", desc: "Creamy truffle sauce with mushrooms", price: 49 },
+      { section: "Panini", name: "Siciliano", desc: "Italian-style chicken with herbs and cheese", price: 33 },
+      { section: "Panini", name: "Steak Meat", desc: "Grilled beef steak", price: 42 },
+      { section: "Pasta", name: "Truffle Pasta", desc: "Truffle cream, mushrooms and parmesan", price: 47 },
+      { section: "Pasta", name: "Fettuccine Alfredo", price: 38 },
+      { section: "Pasta", name: "Penne Arrabbiata", desc: "Spicy tomato, garlic and chili", price: 34 },
+      { section: "Sides & drinks", name: "Garlic Bread", price: 22 },
+      { section: "Sides & drinks", name: "Cheese Sticks", price: 21 },
+      { section: "Sides & drinks", name: "Lemon Mint Slush", price: 21 }
+    ]
+  },
+  {
+    id: "get-wings", name: "Get Wings", category: "fast-food", rating: 4.5,
+    image: "images/restaurants/get-wings.webp",
+    tagline: "Wings and boneless bites in eight sauces, boxed with spiced fries.",
+    source: "Prices from Get Wings' HungerStation menu (Dec 2026). Prices at the window may differ.",
+    menu: [
+      { section: "Wings boxes", name: "4 pcs Wings Box", desc: "BBQ, buffalo, garlic parmesan, honey mustard, mango habanero or lemon pepper", price: 29 },
+      { section: "Wings boxes", name: "8 pcs Wings Box", desc: "Choose one sauce or mix them", price: 39 },
+      { section: "Boneless boxes", name: "5 pcs Boneless Box", price: 31 },
+      { section: "Boneless boxes", name: "10 pcs Boneless Box", desc: "One sauce or mixed", price: 43 },
+      { section: "Nashville", name: "4 pcs Nashville Wings Box", desc: "With fries and ranch", price: 31 },
+      { section: "Nashville", name: "8 pcs Nashville Wings Box", desc: "With fries and ranch", price: 43 },
+      { section: "Nashville", name: "10 pcs Nashville Boneless Box", desc: "With fries and ranch", price: 47 },
+      { section: "Sides & drinks", name: "Mac & Cheese Bites", desc: "With marinara", price: 24 },
+      { section: "Sides & drinks", name: "Spiced Fries", price: 8 },
+      { section: "Sides & drinks", name: "Peach Iced Tea", price: 15 }
+    ]
+  },
+  {
     id: "row", name: "ROW", category: "drinks-desserts", rating: 5.0,
     image: "images/restaurants/row.webp",
     tagline: "French toast, bites and Spanish latte.",
@@ -66,6 +108,27 @@ window.RESTAURANTS = [
       { name: "Crunchy Bites", price: 5 },
       { name: "Spanish Latte", price: 18 },
       { name: "Caramel French Toast", price: 24 }
+    ]
+  },
+  {
+    id: "barns", name: "Barn's", category: "drinks-desserts",
+    image: "images/restaurants/barns.webp",
+    tagline: "Classic Saudi coffee, karak, everyday espresso drinks and baked goods.",
+    source: "Prices from a public Barn's menu listing (Apr 2026), medium size unless noted. Prices at the window may differ.",
+    menu: [
+      { section: "Saudi coffee & karak", name: "Saudi Coffee", desc: "Classic qahwa" },
+      { section: "Saudi coffee & karak", name: "Iced Karak", price: 15, isNew: true },
+      { section: "Saudi coffee & karak", name: "Coffee of the Day", price: 8 },
+      { section: "Espresso", name: "Spanish Latte", desc: "Large 18 SAR", price: 14 },
+      { section: "Espresso", name: "Iced Spanish Latte", desc: "Large 18 SAR", price: 15 },
+      { section: "Espresso", name: "Latte", desc: "Large 14 SAR", price: 12 },
+      { section: "Espresso", name: "Iced Latte", desc: "Large 16 SAR", price: 13 },
+      { section: "Espresso", name: "Cappuccino", desc: "Large 14 SAR", price: 12 },
+      { section: "Espresso", name: "Americano", desc: "Large 13 SAR", price: 10 },
+      { section: "Baked goods", name: "Croissant", price: 12 },
+      { section: "Baked goods", name: "Classic Cookie", price: 8 },
+      { section: "Baked goods", name: "Muffin", price: 8 },
+      { section: "Baked goods", name: "Honey Cake", price: 29 }
     ]
   },
   {

@@ -28,12 +28,15 @@ On The Go helps people in Jeddah find drive-thru spots, compare ratings, see ful
 
 ## Drive-thrus in the guide
 
-**Fast food:** Al-Baik (5.0), Sign Burger (4.7), TNDR (4.5), Bunbastic Burger (4.3), Tikka Way (3.8)
-**Drinks & desserts:** ROW (5.0), Sculpture (4.0), 8Oz (3.9)
+**Fast food:** Al-Baik (5.0), Sign Burger (4.7), TNDR (4.5), Get Wings (4.5), Bunbastic Burger (4.3), Napoli Blu (4.3), Tikka Way (3.8)
+**Drinks & desserts:** ROW (5.0), Sculpture (4.0), 8Oz (3.9), Barn's (new)
+
+Menu prices for Napoli Blu and Get Wings come from their HungerStation menus, and Barn's from a public menu listing. Each menu popup names its source.
 
 ## How it's built
 
 - **HTML, CSS, JavaScript and PHP**
+- Bricolage Grotesque (headings) and DM Sans (body) from Google Fonts
 - All content (restaurants, menus, specialties, reviews) lives in [`js/data.js`](js/data.js), so updating the guide means editing one file
 - Favourites and new reviews are stored with `localStorage`
 - Responsive down to small phones, keyboard accessible, and respects reduced-motion settings

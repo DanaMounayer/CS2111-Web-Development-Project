@@ -18,9 +18,10 @@
   var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 
   var ratingBadge = function (r) {
+    if (typeof r !== "number") return '<span class="rating fresh">New</span>';
     return '<span class="rating ' + (r >= 4 ? "hi" : "mid") + '" aria-label="Rated ' + r.toFixed(1) + ' out of 5">' + r.toFixed(1) + " " + STAR + "</span>";
   };
-  var price = function (p) { return (p % 1 ? p.toFixed(1) : p) + " SAR"; };
+  var price = function (p) { return typeof p === "number" ? (p % 1 ? p.toFixed(1) : p) + " SAR" : "Ask at the window"; };
 
   /* ---------- Header ---------- */
   var toggle = $(".menu-toggle"), nav = $(".nav");
@@ -59,18 +60,29 @@
   var dialog = $("#menu-dialog");
   var openMenu = function (id) {
     var r = byId[id]; if (!r || !dialog) return;
+    var item = function (m) {
+      return "<li><div><strong>" + esc(m.name) + "</strong>" + (m.isNew ? '<span class="new">New</span>' : "") +
+        (m.desc ? "<small>" + esc(m.desc) + "</small>" : "") + '</div><span class="price">' + price(m.price) + "</span></li>";
+    };
+    var sections = [];
+    r.menu.forEach(function (m) {
+      var last = sections[sections.length - 1];
+      if (!last || last.name !== (m.section || "")) sections.push(last = { name: m.section || "", items: [] });
+      last.items.push(m);
+    });
     var items = r.menu.length
-      ? '<ul class="menu-list">' + r.menu.map(function (m) {
-          return "<li><div><strong>" + esc(m.name) + "</strong>" + (m.isNew ? '<span class="new">New</span>' : "") +
-            (m.desc ? "<small>" + esc(m.desc) + "</small>" : "") + '</div><span class="price">' + price(m.price) + "</span></li>";
-        }).join("") + "</ul>"
+      ? sections.map(function (s) {
+          return (s.name ? '<h4 class="menu-section">' + esc(s.name) + "</h4>" : "") + '<ul class="menu-list">' + s.items.map(item).join("") + "</ul>";
+        }).join("")
       : '<p class="menu-empty">We haven\'t added this menu yet. Check back soon.</p>';
     $(".menu-head img", dialog).src = r.image;
     $(".menu-head img", dialog).alt = r.name;
     $(".menu-body", dialog).innerHTML =
       "<h3>" + esc(r.name) + "</h3>" +
       '<p class="menu-meta">' + ratingBadge(r.rating) + "<span>" + esc((window.CATEGORIES[r.category] || {}).name) + "</span></p>" +
+      (r.where ? '<p class="menu-where">' + esc(r.where) + "</p>" : "") +
       items +
+      (r.source ? '<p class="menu-source">' + esc(r.source) + "</p>" : "") +
       '<p style="margin-top:1.1rem"><a class="btn btn-ghost" href="reviews.html?restaurant=' + r.id + '#write">Review ' + esc(r.name) + "</a></p>";
     if (typeof dialog.showModal === "function") dialog.showModal();
   };
@@ -98,7 +110,7 @@
       var n = R.filter(function (r) { return r.category === el.dataset.count; }).length;
       el.textContent = n + " drive-thrus";
     });
-    var top = R.slice().sort(function (a, b) { return b.rating - a.rating; }).slice(0, 3);
+    var top = R.slice().sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); }).slice(0, 3);
     $("#top-rated").innerHTML = top.map(card).join("");
     $("#stat-places").textContent = R.length;
     $("#stat-items").textContent = R.reduce(function (n, r) { return n + r.menu.length; }, 0);
@@ -136,7 +148,7 @@
       });
       list.sort(state.sort === "name"
         ? function (a, b) { return a.name.localeCompare(b.name); }
-        : function (a, b) { return b.rating - a.rating; });
+        : function (a, b) { return (b.rating || 0) - (a.rating || 0); });
       grid.innerHTML = list.length ? list.map(card).join("")
         : '<p class="empty">' + (state.favs ? "No saved drive-thrus yet. Tap the heart on any card to save it." : 'Nothing matches "' + esc(state.q) + '". Try another dish or choose All.') + "</p>";
       $("#result-count").textContent = list.length + (list.length === 1 ? " drive-thru" : " drive-thrus");

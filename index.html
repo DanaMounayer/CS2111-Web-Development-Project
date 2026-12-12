@@ -10,7 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css?v=20261212b" />
+    <script>try{var t=JSON.parse(localStorage.getItem("otg-theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="css/style.css?v=20261212c" />
   </head>
   <body data-page="home">
     <a class="skip" href="#main">Skip to content</a>
@@ -22,37 +23,44 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero">
+      <section class="hero hero-live">
+        <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="hero-grain"></span></div>
         <div class="wrap hero-grid">
-          <div>
-            <h1>On the go? We've got your <em>drive-thru</em> guide.</h1>
-            <p class="hero-lede">Find the best drive-thru spots in Jeddah, see full menus and prices, and pick your next stop before you leave the house.</p>
-            <form class="hero-search" id="hero-search" role="search">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-reveal><span class="pulse-dot"></span> <span id="hero-count">18</span> drive-thrus across Jeddah</p>
+            <h1 data-reveal>On the go? We've got your <span class="rotator" aria-live="off"><span class="rotator-word">drive-thru</span></span> guide.</h1>
+            <p class="hero-lede" data-reveal>Find the best drive-thru spots in Jeddah, see full menus and prices, and pick your next stop before you leave the house.</p>
+            <form class="hero-search" id="hero-search" role="search" data-reveal>
               <label class="visually-hidden" for="hero-q">Search drive-thrus or dishes</label>
               <input id="hero-q" type="search" placeholder="Try “nuggets”, “latte” or “Al-Baik”" />
               <button class="btn btn-sunset" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Search</button>
             </form>
-            <p class="hero-quick">Popular:
+            <p class="hero-quick" data-reveal>Popular:
               <a href="drive-thrus.html?q=burger">Burgers</a>
               <a href="drive-thrus.html?q=latte">Lattes</a>
-              <a href="drive-thrus.html?q=french%20toast">French toast</a>
+              <a href="drive-thrus.html?q=cookie">Cookies</a>
+              <a href="drive-thrus.html?q=wings">Wings</a>
             </p>
           </div>
-          <div class="hero-photo hero-collage" aria-hidden="true">
-            <img class="c1" src="images/restaurants/sign-burger.webp" alt="" />
-            <img class="c2" src="images/specialties/iced-hibiscus.webp" alt="" />
-            <img class="c3" src="images/restaurants/al-baik.webp" alt="" />
-            <img class="c4" src="images/restaurants/sculpture.webp" alt="" />
-            <div class="hero-badge"><strong>5.0</strong><span>Top rated:<br />Al-Baik &amp; ROW</span></div>
+          <div class="hero-stage" id="hero-stage">
+            <div class="stage-cards" id="stage-cards" aria-live="polite"></div>
+            <div class="stage-dots" id="stage-dots" role="tablist" aria-label="Featured drive-thrus"></div>
+            <span class="sticker s1" aria-hidden="true">Grab &amp; go</span>
+            <span class="sticker s2" aria-hidden="true">Menus &amp; prices</span>
           </div>
         </div>
+      </section>
+
+      <section class="marquee" aria-label="Every drive-thru in the guide">
+        <div class="marquee-row" id="marquee-a"></div>
+        <div class="marquee-row reverse" id="marquee-b"></div>
       </section>
 
       <section class="stats" aria-label="On The Go in numbers">
         <div class="wrap stats-row">
           <div class="stat"><strong id="stat-places">8</strong><span>Drive-thrus</span></div>
           <div class="stat"><strong id="stat-items">31</strong><span>Menu items</span></div>
-          <div class="stat"><strong>2</strong><span>Categories</span></div>
+          <div class="stat"><strong data-count-to="2">2</strong><span>Categories</span></div>
           <div class="stat"><strong>Jeddah</strong><span>Our city</span></div>
         </div>
       </section>
@@ -60,7 +68,7 @@
       <section class="section">
         <div class="wrap">
           <div class="section-head">
-            <div><h2>Renowned specialties</h2><p>The dishes and drinks people drive across Jeddah for.</p></div>
+            <div data-reveal><h2>Renowned specialties</h2><p>The dishes and drinks people drive across Jeddah for.</p></div>
           </div>
           <div class="scroller" id="specialties"></div>
         </div>
@@ -69,10 +77,10 @@
       <section class="section section-alt">
         <div class="wrap">
           <div class="section-head">
-            <div><h2>Explore our drive-thrus</h2><p>Start with what you're craving.</p></div>
+            <div data-reveal><h2>Explore our drive-thrus</h2><p>Start with what you're craving.</p></div>
             <a class="link-more" href="drive-thrus.html">See all drive-thrus</a>
           </div>
-          <div class="cats">
+          <div class="cats" data-reveal>
             <a class="cat" href="drive-thrus.html?category=drinks-desserts">
               <img src="images/restaurants/row.webp" alt="" loading="lazy" />
               <div class="cat-body"><h3>Drinks &amp; desserts</h3><p>Indulge in refreshing drinks and sweet desserts made for the road.</p><span class="cat-count" data-count="drinks-desserts"></span></div>
@@ -88,7 +96,7 @@
       <section class="section">
         <div class="wrap">
           <div class="section-head">
-            <div><h2>Top rated right now</h2><p>The highest-rated stops in our guide. Tap a card to see its menu.</p></div>
+            <div data-reveal><h2>Top rated right now</h2><p>The highest-rated stops in our guide. Tap a card to see its menu.</p></div>
             <a class="link-more" href="drive-thrus.html">Browse all</a>
           </div>
           <div class="grid grid-3" id="top-rated"></div>
@@ -97,7 +105,7 @@
 
       <section class="section section-alt">
         <div class="wrap">
-          <div class="cta-band">
+          <div class="cta-band" data-reveal>
             <div>
               <h2>Tried a drive-thru lately?</h2>
               <p>Tell Jeddah what's worth the drive. Rate your last stop and help others pick theirs.</p>
@@ -144,7 +152,7 @@
       <div class="menu-head"><img alt="" /><button type="button" class="close">Close</button></div>
       <div class="menu-body"></div>
     </dialog>
-    <script src="js/data.js?v=20261212b"></script>
-    <script src="js/app.js?v=20261212b"></script>
+    <script src="js/data.js?v=20261212c"></script>
+    <script src="js/app.js?v=20261212c"></script>
   </body>
 </html>

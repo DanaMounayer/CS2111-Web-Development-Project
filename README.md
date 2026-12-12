@@ -13,7 +13,7 @@ On The Go helps people in Jeddah find drive-thru spots, compare ratings, see ful
 
 | Page | What you can do |
 |---|---|
-| **Home** | Search by place or dish, browse renowned specialties, jump into a category, see the top-rated drive-thrus |
+| **Home** | Animated hero with a rotating card stage and headline, a scrolling strip of every drive-thru, search, specialties, categories and the top-rated drive-thrus |
 | **Drive-thrus** | Filter by category, search, sort by rating or name, save favourites, open any menu in a popup |
 | **Reviews** | Read reviews with star ratings, see the average, post your own (saved in your browser) |
 | **About** | What the guide offers, why drive-thrus, and the team |
@@ -39,6 +39,7 @@ Menu prices come from public sources, mostly each place's HungerStation menu. Ev
 - Bricolage Grotesque (headings) and DM Sans (body) from Google Fonts
 - All content (restaurants, menus, specialties, reviews) lives in [`js/data.js`](js/data.js), so updating the guide means editing one file
 - Favourites and new reviews are stored with `localStorage`
+- Colour themes (Sunset, Lagoon, Berry, Lime) picked from the floating palette and remembered per browser
 - Responsive down to small phones, keyboard accessible, and respects reduced-motion settings
 
 ```
